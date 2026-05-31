@@ -1,50 +1,36 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Constitution: Project Pulse
 
-## Core Principles
+## 1. Visão Geral e Filosofia de Desenvolvimento
+O Project Pulse é um Dashboard Executivo para liderança focado em fornecer um panorama macro da operação, identificando a saúde geral dos projetos, gargalos operacionais e tarefas que exigem intervenção imediata. 
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+* **Vibe Coding:** O desenvolvimento deve ser guiado pela resolução inteligente de problemas reais, agilidade de entrega e autonomia. 
+* **Pragmatismo (Prazo de 24 horas):** Devido ao tempo limite estrito de 24 horas, a arquitetura deve priorizar a funcionalidade core sobre a superengenharia.
+* **Foco do Escopo:** É explicitamente desencorajado buscar um design perfeito ou implementar sistemas de autenticação de usuários. O esforço deve ser 100% canalizado para a integração com a API, a lógica do campo de criticidade e a clareza visual do dashboard.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+## 2. Princípios de Engenharia (Core Principles)
+Para garantir a qualidade, manutenibilidade e resiliência da aplicação, o desenvolvimento deve seguir rigorosamente os seguintes princípios:
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+* **TDD (Test-Driven Development):** Escrever testes antes do código funcional sempre que possível. O foco principal dos testes deve ser blindar a regra de negócio do motor de dados, garantindo que o cálculo de `status_critico` seja exato e à prova de regressões.
+* **Clean Code & DRY (Don't Repeat Yourself):** O código deve ser legível, autoexplicativo e modular. É estritamente proibido duplicar lógica; regras, validações e componentes visuais repetidos devem ser abstraídos para funções ou componentes reutilizáveis.
+* **Simplicity Over Cleverness no Front:** A interface e a lógica do React devem ser simples, diretas e funcionais. Evite abstrações excessivamente complexas ou "truques" de código para resolver problemas que poderiam ser resolvidos de forma mais clara. A clareza (para quem lê o código e para quem usa o sistema) é o objetivo máximo.
+* **Fail Fast, Never Silently:** O sistema, especialmente na camada de integração do Node.js com o ClickUp, deve falhar rápido e de forma explícita (logs detalhados de erro) caso algo dê errado (ex: token inválido, limites de taxa da API, payload malformado). É proibido silenciar exceções com blocos `try/catch` vazios.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+## 3. Stack Tecnológico e Ferramentas
+Todo o ecossistema (Full Stack) será construído utilizando o ecossistema JavaScript/TypeScript. A padronização em TypeScript é mandatória para garantir a tipagem dos contratos de dados entre o ClickUp, o Backend e o Frontend.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+* **Backend (Motor de Integração):** Node.js utilizando o framework Express (ou similar).
+* **Frontend (Dashboard):** React.
+* **Uso de Inteligência Artificial:** O uso de IA (ChatGPT, Claude, Copilot) é ativamente incentivado como uso estratégico de ferramentas modernas, **desde que** cada decisão de arquitetura possa ser plenamente explicada e justificada pelo desenvolvedor no momento da entrega.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## 4. Diretrizes de Arquitetura e Segurança
+* **Padrão BFF (Backend For Frontend):** O frontend não deve se comunicar diretamente com o ClickUp. O backend atua como uma camada intermediária de inteligência, sendo responsável por buscar os dados brutos e entregar um payload já processado (com a injeção do campo `status_critico`) para o React.
+* **Segurança de Credenciais (Zero Trust no Client):** É estritamente proibido expor o token (Personal API Token) do ClickUp no código-fonte ou no frontend. O token deve ser gerido exclusivamente via variáveis de ambiente (`.env`) no backend e passado no header de autorização das requisições para a API.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## 5. Métricas de Sucesso e Priorização (Critérios de Avaliação)
+As decisões de desenvolvimento e refatoração devem respeitar os seguintes pesos estabelecidos nos critérios de avaliação:
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
-
-## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
-
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+1. **Integração com a API (30%):** A comunicação com a API oficial do ClickUp deve retornar dados reais e a autenticação deve funcionar sem falhas.
+2. **Interface do Dashboard (25%):** Renderização correta das colunas de status (To Do, Doing, Done), cards e clareza absoluta no destaque visual (alertas) para tarefas críticas.
+3. **Lógica de Dados (20%):** O campo `status_critico` deve ser calculado com exatidão matemática (urgente OU sem update há +3 dias).
+4. **Setup e Documentação (15%):** O repositório deve conter um `README.md` com instruções extremamente claras, permitindo rodar o projeto localmente de primeira, sem ambiguidades.
+5. **Comunicação Estratégica (10%):** O código deve ser autoexplicativo o suficiente para que o desenvolvedor possa usar o vídeo de entrega (máx. 3 minutos, via Loom) focando no valor que a ferramenta gera para a liderança, e não narrando linhas de código.
